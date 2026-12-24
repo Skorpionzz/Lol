@@ -27,12 +27,12 @@
     }
     pre {
       font-family: 'Courier New', Courier, monospace;
-      font-size: 16px;
-      line-height: 1.17;
+      font-size: 20px;
+      line-height: 1.12;
       white-space: pre;
       background-color: #000;
       color: #fff;
-      padding: 8px;
+      padding: 4px;
       margin: 0;
       user-select: none;
     }
@@ -50,13 +50,23 @@
     function fitBanner() {
       const wrapper = document.getElementById('wrapper');
       const banner = document.getElementById('banner');
-      wrapper.style.transform = 'scale(1)';
+      wrapper.style.transform = 'rotate(0deg) scale(1)';
       const rect = banner.getBoundingClientRect();
-      const pad = 16;
-      const scaleX = (window.innerWidth - pad) / rect.width;
-      const scaleY = (window.innerHeight - pad) / rect.height;
-      const scale = Math.min(scaleX, scaleY);
-      wrapper.style.transform = `scale(${scale})`;
+      const pad = 4;
+      const portrait = window.innerHeight > window.innerWidth;
+
+      if (portrait) {
+        // Girado 90° en sentido horario para verse en horizontal ocupando el alto del móvil
+        const scaleX = (window.innerHeight - pad) / rect.width;
+        const scaleY = (window.innerWidth - pad) / rect.height;
+        const scale = Math.min(scaleX, scaleY);
+        wrapper.style.transform = `rotate(90deg) scale(${scale})`;
+      } else {
+        const scaleX = (window.innerWidth - pad) / rect.width;
+        const scaleY = (window.innerHeight - pad) / rect.height;
+        const scale = Math.min(scaleX, scaleY);
+        wrapper.style.transform = `rotate(0deg) scale(${scale})`;
+      }
     }
     window.addEventListener('resize', fitBanner);
     window.addEventListener('orientationchange', fitBanner);
